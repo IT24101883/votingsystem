@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <title>Award Voting System - Vote</title>
+    <link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+    <div class="topbar">
+        <div class="brand">Award Voting</div>
+        <nav>
+            <a th:href="@{/static}">Home</a>
+            <a th:href="@{/login}">Login</a>
+            <a th:href="@{/register}">Register</a>
+            <a th:href="@{/vote}">Vote</a>
+            <a th:href="@{/results}">Results</a>
+            <a th:href="@{/notifications}">Notifications</a>
+        </nav>
+    </div>
+    
+    <div class="container">
+        <div class="card">
+            <div class="logo">🏆 Cast Your Vote</div>
+            <h1>Vote for Your Favorites</h1>
+            <p class="subtitle">Select your preferred nominees in each category.</p>
+            
+            <div th:if="${nominees != null and !nominees.isEmpty()}">
+                <div th:each="nominee : ${nominees}" class="card">
+                    <div class="row space-between">
+                        <div>
+                            <h2 th:text="${nominee.user != null ? nominee.user.name : 'User ' + nominee.userId}">Nominee Name</h2>
+                            <div class="badge" th:text="${nominee.awardCategory != null ? nominee.awardCategory.name : 'Category'}">Category</div>
+                        </div>
+                        <form th:action="@{/vote}" method="post" style="display: inline;">
+                            <input type="hidden" name="nomineeId" th:value="${nominee.userId}"/>
+                            <button type="submit" class="voteBtn">Vote</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <div th:if="${nominees == null or nominees.isEmpty()}" class="small">
+                No nominees found. Please check back later.
+            </div>
+            
+            <div th:if="${error}" class="alert err" th:text="${error}"></div>
+            <div th:if="${success}" class="alert ok" th:text="${success}"></div>
+        </div>
+    </div>
+    
+    <div class="footer">© 2024 Award Voting System - All Rights Reserved</div>
+</body>
+</html>

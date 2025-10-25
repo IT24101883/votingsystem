@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Nominee Page - Award Voting System</title>
+    <style>
+        body { font-family:"Segoe UI", Tahoma, Geneva, Verdana, sans-serif; background:#f5f5f5; margin:0; padding:0; }
+        .container { width:90%; margin:30px auto; }
+        h1 { text-align:center; color:#333; margin-bottom:20px; }
+        form, table { background:#fff; padding:15px; margin-bottom:20px; box-shadow:0 5px 15px rgba(0,0,0,0.1); }
+        input[type="text"], select { padding:8px; width:100%; margin-bottom:10px; border-radius:5px; border:1px solid #ccc; }
+        button { padding:8px 12px; background:#FFD700; border:none; border-radius:5px; cursor:pointer; font-weight:bold; transition:0.3s; }
+        button:hover { background:#e6c200; }
+        table { width:100%; border-collapse:collapse; }
+        th, td { padding:10px; border-bottom:1px solid #ddd; }
+        th { background:#FFD700; color:#000; }
+        tr:hover { background:#f1f1f1; }
+        a.button { padding:5px 10px; background:#FFD700; color:#000; text-decoration:none; border-radius:5px; }
+        a.button:hover { background:#e6c200; }
+        .top-links a { margin-right:10px; text-decoration:none; font-weight:bold; color:#333; }
+        .top-links a:hover { color:#FFD700; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Nominee Management</h1>
+    <div class="top-links">
+        <a href="/logout">Logout</a>
+    </div>
+
+    <form th:action="@{/nominee/register}" method="post">
+        <h3>Register for Award</h3>
+        <label>User ID</label>
+        <input type="text" name="userId" required>
+        <label>Award ID</label>
+        <input type="text" name="awardCategory.awardId" required>
+        <button type="submit">Register</button>
+    </form>
+
+    <table>
+        <thead>
+        <tr>
+            <th>User ID</th>
+            <th>Award ID</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="n : ${nominations}">
+            <td th:text="${n.userId}"></td>
+            <td th:text="${n.awardCategory.awardId}"></td>
+            <td>
+                <a th:href="@{'/nominee/unregister/' + ${n.userId}}" class="button">Unregister</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

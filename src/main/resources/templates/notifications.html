@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Notifications - Award Voting System</title>
+    <style>
+        body { font-family:"Segoe UI", Tahoma, Geneva, Verdana, sans-serif; background:#f5f5f5; margin:0; padding:0; }
+        .container { width:90%; margin:30px auto; }
+        h1 { text-align:center; color:#333; margin-bottom:20px; }
+        form, table { background:#fff; padding:15px; margin-bottom:20px; box-shadow:0 5px 15px rgba(0,0,0,0.1); }
+        input[type="text"] { padding:8px; width:100%; margin-bottom:10px; border-radius:5px; border:1px solid #ccc; }
+        select { padding:8px; width:100%; margin-bottom:10px; border-radius:5px; border:1px solid #ccc; }
+        button { padding:8px 12px; background:#FFD700; border:none; border-radius:5px; cursor:pointer; font-weight:bold; transition:0.3s; }
+        button:hover { background:#e6c200; }
+        table { width:100%; border-collapse:collapse; }
+        th, td { padding:10px; border-bottom:1px solid #ddd; }
+        th { background:#FFD700; color:#000; }
+        tr:hover { background:#f1f1f1; }
+        a.button { padding:5px 10px; background:#FFD700; color:#000; text-decoration:none; border-radius:5px; }
+        a.button:hover { background:#e6c200; }
+        .top-links a { margin-right:10px; text-decoration:none; font-weight:bold; color:#333; }
+        .top-links a:hover { color:#FFD700; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Notifications</h1>
+    <div class="top-links">
+        <a href="/admin">Admin Dashboard</a>
+        <a href="/logout">Logout</a>
+    </div>
+
+    <form th:action="@{/notifications/create}" method="post">
+        <h3>Create Notification</h3>
+        <label>Message</label>
+        <input type="text" name="message" required>
+        <label>User ID</label>
+        <input type="text" name="user.userId" required>
+        <label>Status</label>
+        <select name="status">
+            <option value="unread">Unread</option>
+            <option value="read">Read</option>
+        </select>
+        <button type="submit">Create</button>
+    </form>
+
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Message</th>
+            <th>User ID</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="n : ${notifications}">
+            <td th:text="${n.notificationId}"></td>
+            <td th:text="${n.message}"></td>
+            <td th:text="${n.user.userId}"></td>
+            <td th:text="${n.status}"></td>
+            <td>
+                <a th:href="@{'/notifications/delete/' + ${n.notificationId}}" class="button">Delete</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
+

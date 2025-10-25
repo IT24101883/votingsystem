@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Results & Analytics - Award Voting System</title>
+    <style>
+        body { font-family:"Segoe UI", Tahoma, Geneva, Verdana, sans-serif; background:#f5f5f5; margin:0; padding:0; }
+        .container { width:90%; margin:30px auto; }
+        h1 { text-align:center; color:#333; margin-bottom:20px; }
+        table { width:100%; border-collapse:collapse; background:#fff; box-shadow:0 5px 15px rgba(0,0,0,0.1); }
+        th, td { padding:10px; border-bottom:1px solid #ddd; }
+        th { background:#FFD700; color:#000; }
+        tr:hover { background:#f1f1f1; }
+        a.button { padding:5px 10px; background:#FFD700; color:#000; text-decoration:none; border-radius:5px; }
+        a.button:hover { background:#e6c200; }
+        .top-links { margin-bottom:15px; }
+        .top-links a { margin-right:10px; text-decoration:none; font-weight:bold; color:#333; }
+        .top-links a:hover { color:#FFD700; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Results & Analytics</h1>
+    <div class="top-links">
+        <a href="/admin">Admin Dashboard</a>
+        <a href="/logout">Logout</a>
+    </div>
+    <table>
+        <thead>
+        <tr>
+            <th>Result ID</th>
+            <th>Award ID</th>
+            <th>Nominee ID</th>
+            <th>Total Votes</th>
+            <th>Action</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="r : ${results}">
+            <td th:text="${r.resultId}"></td>
+            <td th:text="${r.awardCategory.awardId}"></td>
+            <td th:text="${r.nominee.userId}"></td>
+            <td th:text="${r.totalVotes}"></td>
+            <td>
+                <a th:href="@{'/results/delete/' + ${r.resultId}}" class="button">Delete</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

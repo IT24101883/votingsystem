@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Register - Award Voting System</title>
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; font-family:"Segoe UI", Tahoma, Geneva, Verdana, sans-serif;}
+        body { background: linear-gradient(135deg, #FFD700, #FFB347); display:flex; justify-content:center; align-items:center; height:100vh; }
+        .register-container { background:#fff; padding:40px; border-radius:15px; box-shadow:0 10px 25px rgba(0,0,0,0.2); width:360px; text-align:center; animation:fadeIn 1s ease-in-out; }
+        @keyframes fadeIn { from{opacity:0; transform:translateY(-20px);} to{opacity:1; transform:translateY(0);} }
+        h1 { font-size:22px; color:#333; margin-bottom:20px; }
+        label { display:block; text-align:left; margin-bottom:8px; font-weight:500; color:#444; font-size:14px; }
+        input[type="text"], input[type="password"] { width:100%; padding:12px; margin-bottom:18px; border:1px solid #ccc; border-radius:8px; }
+        input[type="text"]:focus, input[type="password"]:focus { border-color:#FFD700; outline:none; box-shadow:0 0 5px rgba(255,215,0,0.6); }
+        button { padding:12px; width:100%; background:#FFD700; border:none; border-radius:8px; font-weight:bold; cursor:pointer; transition:0.3s; }
+        button:hover { background:#e6c200; }
+        .links { margin-top:15px; font-size:13px; }
+        .links a { text-decoration:none; color:#333; font-weight:500; }
+        .links a:hover { color:#FFD700; }
+    </style>
+</head>
+<body>
+<div class="register-container">
+    <h1>Create Account</h1>
+    <form th:action="@{/register}" method="post">
+        <label>Name</label>
+        <input type="text" name="name" placeholder="Enter your name" required>
+        <label>Email</label>
+        <input type="text" name="email" placeholder="Enter your email" required>
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Enter password" required>
+        <label>Role</label>
+        <select name="role" required>
+            <option value="Nominee">Nominee</option>
+            <option value="Nominator">Nominator</option>
+        </select>
+        <button type="submit">Register</button>
+    </form>
+    <div class="links">
+        <a href="/login">Already have an account? Login</a>
+    </div>
+</div>
+</body>
+</html>
